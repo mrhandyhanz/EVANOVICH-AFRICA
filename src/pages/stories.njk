@@ -1,0 +1,120 @@
+---
+layout: layouts/base.njk
+title: Stories and transparency
+description: "Field updates from Uganda and a clear view of what the I Know Evanovich Africa Foundation does and does not publish."
+permalink: /stories/
+---
+{% from "components/icon.njk" import icon %}
+{% from "components/picture.njk" import picture %}
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Field stories and transparency</span>
+    <h1>Proof of impact, built on trust</h1>
+    <p>Follow project updates from the field and review what we publish and what is still being prepared.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Field diary</h2>
+      <p>Updates written by the team after each visit.</p>
+    </div>
+
+    <div class="story-list">
+      {%- for story in stories.stories %}
+      <article class="story-full reveal" id="{{ story.slug }}">
+        <div class="story-full-media">
+          {{ picture(story.image, story.imageAlt, { sizes: "(max-width: 900px) 92vw, 42vw" }) }}
+        </div>
+        <div class="story-full-body">
+          <div class="story-meta">
+            <span class="tag">{{ story.category }}</span>
+            <time datetime="{{ story.date }}">{{ story.date | readableDate }}</time>
+            <span>{{ story.location }}</span>
+          </div>
+          <h2>{{ story.title }}</h2>
+          {%- for paragraph in story.body %}
+          <p>{{ paragraph }}</p>
+          {%- endfor %}
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Recent milestones</h2>
+    </div>
+    <div class="timeline">
+      {%- for milestone in stories.milestones %}
+      <div class="timeline-item">
+        <span class="timeline-date">{{ milestone.date }}</span>
+        <h3>{{ milestone.title }}</h3>
+        <p>{{ milestone.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="transparency">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Transparency portal</h2>
+      <p>We list every document we plan to publish, including the ones that are not ready.</p>
+    </div>
+
+    <div class="transparency-grid">
+      {%- for item in stories.transparency %}
+      <article class="transparency-card">
+        <span class="status status--{{ item.status }}">
+          {%- if item.status == "available" %}Available{% else %}In preparation{% endif %}
+        </span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+        {%- if item.status == "available" %}
+        <a class="text-link" href="/stories/#{{ stories.stories[0].slug }}">Read the latest update {{ icon("arrow-right") }}</a>
+        {%- endif %}
+      </article>
+      {%- endfor %}
+    </div>
+
+    <div class="notice mt-2">
+      {{ icon("file") }}
+      <div>
+        <h3>Request a document</h3>
+        <p>If you need a specific record for a grant, a partnership or a donation, write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>. We answer questions about our work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Accountable to God. Accountable to donors.</h2>
+    </div>
+    <div class="prose text-center">
+      <p>Every contribution is recorded, documented and reviewed. We publish project updates and implementation notes so that you can see what your gift supported.</p>
+      <p>Read the <a href="/donation-policy/">donation and refund policy</a> to see how gifts are handled.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Help write the next story</h2>
+      <p>Every donation becomes a real story of transformation somewhere in Uganda.</p>
+      <div class="cta-actions">
+        <a class="btn btn-gold" href="/donate/">Donate today</a>
+        <a class="btn btn-outline-light" href="/gallery/">See the gallery</a>
+      </div>
+    </div>
+  </div>
+</section>

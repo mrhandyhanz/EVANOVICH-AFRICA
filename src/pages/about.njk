@@ -1,0 +1,152 @@
+---
+layout: layouts/base.njk
+title: About us
+description: "Who we are, what we believe and how the I Know Evanovich Africa Foundation is governed."
+permalink: /about/
+---
+{% from "components/icon.njk" import icon %}
+{% from "components/picture.njk" import picture %}
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Our story</span>
+    <h1>Faith in action. Hope in communities.</h1>
+    <p>I Know Evanovich Africa Foundation exists to restore dignity, opportunity and sustainable living to vulnerable children and families across Uganda.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container intro-grid">
+    <div>
+      <span class="eyebrow">Introduction</span>
+      <h2 class="mt-05">Why we exist</h2>
+      <p>Many families in Uganda carry a daily load that is hard to see from far away: a long walk for water, a school fee that cannot be paid, a meal that has to be skipped.</p>
+      <p>We step in where a small, steady push changes the outcome. We do not run a project from a distance. We work with local leaders, teachers and parents, and we stay after the handover.</p>
+      <p>Our work is inspired by Christian values of compassion, stewardship and service. We serve people of every background.</p>
+    </div>
+    <div class="intro-media">
+      {{ picture("2", "Three young men stand together by the lake during a foundation visit.", { sizes: "(max-width: 900px) 92vw, 45vw" }) }}
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="container">
+    <div class="card-grid">
+      <article class="pillar-card">
+        <span class="pillar-icon">{{ icon("heart") }}</span>
+        <h3>Our mission</h3>
+        <p>To provide clean water, quality education, healthcare and nutritional support through faith-driven community action.</p>
+      </article>
+      <article class="pillar-card">
+        <span class="pillar-icon">{{ icon("globe") }}</span>
+        <h3>Our vision</h3>
+        <p>A future where every child has the opportunity to thrive, learn and live with dignity.</p>
+      </article>
+      <article class="pillar-card">
+        <span class="pillar-icon">{{ icon("shield") }}</span>
+        <h3>Our promise</h3>
+        <p>We report what we do, we say what we do not know yet, and we never publish a figure we cannot explain.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Our faith foundation</h2>
+    </div>
+    <div class="prose text-center">
+      <p>Our work is inspired by Christian values of compassion, stewardship and service. We believe every person carries God-given dignity and deserves access to opportunity, hope and care.</p>
+      <p>Faith is the reason we serve. It is not a condition for help. Our programs are open to every child and family in a partner community.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Core values</h2>
+      <p>Four ideas guide every decision we make.</p>
+    </div>
+    <div class="pillar-grid">
+      <article class="pillar-card">
+        <span class="pillar-icon">{{ icon("shield") }}</span>
+        <h3>Integrity</h3>
+        <p>We stay accountable and transparent, including when a result is small.</p>
+      </article>
+      <article class="pillar-card">
+        <span class="pillar-icon">{{ icon("heart") }}</span>
+        <h3>Compassion</h3>
+        <p>People stay at the centre of our work, not the project numbers.</p>
+      </article>
+      <article class="pillar-card">
+        <span class="pillar-icon">{{ icon("droplet") }}</span>
+        <h3>Sustainability</h3>
+        <p>We build solutions that the community can keep running.</p>
+      </article>
+      <article class="pillar-card">
+        <span class="pillar-icon">{{ icon("users") }}</span>
+        <h3>Faith</h3>
+        <p>Our service and stewardship are guided by our faith.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Our history</h2>
+    </div>
+    <div class="notice prose-narrow">
+      {{ icon("file") }}
+      <div>
+        <h3>A written history is being prepared</h3>
+        <p>The team is putting together a short history of the foundation with confirmed dates and milestones. This section will be filled in when that record is ready. We do not publish dates we cannot verify.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Leadership and governance</h2>
+      <p>Roles are in place. Names and profiles will be published only with each person&rsquo;s consent.</p>
+    </div>
+    <div class="process-grid">
+      <article class="process-card">
+        <h3>Board of trustees</h3>
+        <p>Sets direction, approves budgets and holds the team to account.</p>
+      </article>
+      <article class="process-card">
+        <h3>Executive director</h3>
+        <p>Runs the organisation and reports to the board.</p>
+      </article>
+      <article class="process-card">
+        <h3>Programs lead</h3>
+        <p>Plans and checks field work with local committees.</p>
+      </article>
+      <article class="process-card">
+        <h3>Finance officer</h3>
+        <p>Keeps records, pays correctly and prepares reports.</p>
+      </article>
+    </div>
+    <p class="stats-note mt-15">Leadership photographs and names are not published yet. Ask us for the current list by email at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Join our mission</h2>
+      <p>Become part of lasting change across Uganda. Read how giving works, then decide.</p>
+      <div class="cta-actions">
+        <a class="btn btn-gold" href="/donate/">Support today</a>
+        <a class="btn btn-outline-light" href="/stories/">See our transparency work</a>
+      </div>
+    </div>
+  </div>
+</section>

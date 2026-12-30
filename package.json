@@ -1,0 +1,21 @@
+{
+  "name": "evanovich-africa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for the I Know Evanovich Africa Foundation",
+  "scripts": {
+    "optimize-images": "node scripts/optimize-images.mjs",
+    "build": "npm run optimize-images && eleventy",
+    "start": "npm run optimize-images && eleventy --serve",
+    "check": "node scripts/check-build.mjs",
+    "validate:html": "html-validate \"_site/**/*.html\"",
+    "qa": "npm run check && npm run validate:html",
+    "qa:browser": "node scripts/qa-browser.mjs",
+    "clean": "rm -rf _site"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "html-validate": "^9.7.2",
+    "playwright": "^1.49.1"
+  }
+}

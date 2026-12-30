@@ -1,0 +1,103 @@
+{
+  "programs": [
+    {
+      "slug": "healthcare",
+      "name": "Healthcare",
+      "tag": "Medical care",
+      "title": "Care for children who cannot reach a clinic",
+      "image": "u",
+      "imageAlt": "A father in a coral shirt holds his young son during a community visit in Uganda.",
+      "summary": "We work to remove the cost and the distance that keep families from basic medical care. Support covers treatment, transport to a health facility and follow-up for children in partner communities.",
+      "objectives": [
+        "Help families pay for treatment and emergency care.",
+        "Cover transport when a child must reach a health facility.",
+        "Follow up with families after treatment so care is not lost."
+      ],
+      "metric": null,
+      "note": "Medical activity figures are not yet published. Field updates appear on the Stories page.",
+      "short": "Help with treatment costs, transport to a clinic and follow-up care."
+    },
+    {
+      "slug": "clean-water",
+      "name": "Clean Water",
+      "tag": "Safe water systems",
+      "title": "Clean water changes everything",
+      "image": "gg",
+      "imageAlt": "A mother and her young son carry yellow water containers along a village path.",
+      "summary": "Water is the base of family life. Without it, health, schooling and farming all suffer. We work with local leaders on safe water points and train community members to keep them running.",
+      "objectives": [
+        "Increase access to safe drinking water close to homes.",
+        "Train local water committees to care for each water point.",
+        "Reduce the hours children and women spend collecting water."
+      ],
+      "metric": {
+        "value": "15+",
+        "label": "Active boreholes reported"
+      },
+      "note": "Water point totals come from foundation field records.",
+      "short": "Safe water points close to home, cared for by trained local committees."
+    },
+    {
+      "slug": "nutrition",
+      "name": "Nutrition",
+      "tag": "Nutritional security",
+      "title": "No child should learn hungry",
+      "image": "aa",
+      "imageAlt": "Women serve a hot meal to children from large bowls at a community gathering.",
+      "summary": "A hungry child cannot focus on a lesson. We support school feeding so that every child in a partner school receives at least one nutritious meal each school day.",
+      "objectives": [
+        "Provide a daily school meal in partner schools.",
+        "Work with local suppliers and cooks to keep meals steady.",
+        "Track attendance so the effect of meals can be seen."
+      ],
+      "metric": {
+        "value": "1,200+",
+        "label": "Daily meals reported"
+      },
+      "note": "Meal totals come from foundation field records.",
+      "short": "A daily school meal so children can stay in class and learn."
+    },
+    {
+      "slug": "education",
+      "name": "Education",
+      "tag": "Educational advancement",
+      "title": "Education creates independence",
+      "image": "6",
+      "imageAlt": "A pupil writes in an exercise book at a desk under a village classroom shelter.",
+      "summary": "School fees stop many children from continuing. We help families close that gap and equip classrooms with books, pens and learning materials.",
+      "objectives": [
+        "Cover school fees for children at risk of dropping out.",
+        "Supply books, pens and classroom materials.",
+        "Follow each sponsored child through the school year."
+      ],
+      "metric": {
+        "value": "450+",
+        "label": "Children sponsored (reported)"
+      },
+      "note": "Scholarship totals come from foundation field records.",
+      "short": "School fees, books and classroom materials for children at risk of dropping out."
+    }
+  ],
+  "process": [
+    {
+      "step": "01",
+      "title": "Assessment",
+      "text": "We meet local leaders and families to find the most urgent needs."
+    },
+    {
+      "step": "02",
+      "title": "Implementation",
+      "text": "Qualified teams deliver the work with the community, not for it."
+    },
+    {
+      "step": "03",
+      "title": "Community ownership",
+      "text": "Local committees are trained to keep each project running."
+    },
+    {
+      "step": "04",
+      "title": "Monitoring",
+      "text": "We visit, check and report on each project after handover."
+    }
+  ]
+}

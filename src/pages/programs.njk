@@ -1,0 +1,97 @@
+---
+layout: layouts/base.njk
+title: Our programs
+description: "Clean water, nutrition, healthcare and education: the four areas of work of the I Know Evanovich Africa Foundation in Uganda."
+permalink: /programs/
+---
+{% from "components/icon.njk" import icon %}
+{% from "components/picture.njk" import picture %}
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Community transformation</span>
+    <h1>Transforming communities, block by block</h1>
+    <p>Learn how we choose, run and sustain each project with the community in Uganda.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {%- for program in programs.programs %}
+    <article class="program-row reveal" id="{{ program.slug }}">
+      <div class="program-media">
+        {{ picture(program.image, program.imageAlt, { sizes: "(max-width: 900px) 92vw, 46vw" }) }}
+      </div>
+      <div class="program-body">
+        <span class="tag">{{ program.tag }}</span>
+        <h2>{{ program.title }}</h2>
+        <p>{{ program.summary }}</p>
+
+        <h3 class="form-label">What we set out to do</h3>
+        <ul class="objective-list">
+          {%- for objective in program.objectives %}
+          <li>{{ icon("check") }}<span>{{ objective }}</span></li>
+          {%- endfor %}
+        </ul>
+
+        {%- if program.metric %}
+        <div class="metric">
+          <strong>{{ program.metric.value }}</strong>
+          <span>{{ program.metric.label }}</span>
+        </div>
+        {%- endif %}
+        <p class="small-note">{{ program.note }}</p>
+
+        <div class="hero-actions mt-1">
+          <a class="btn btn-gold" href="/donate/?program={{ program.slug }}">Support {{ program.name }}</a>
+          <a class="btn btn-outline" href="/stories/">See field updates</a>
+        </div>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="container">
+    <div class="section-heading">
+      <h2>How we deliver lasting impact</h2>
+      <p>Every project follows the same simple process, led by the community.</p>
+    </div>
+    <div class="process-grid">
+      {%- for step in programs.process %}
+      <article class="process-card reveal">
+        <span class="process-number">{{ step.step }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <h2>What we do not claim</h2>
+      <p>Trust matters more than a good headline.</p>
+    </div>
+    <div class="prose">
+      <p>We do not publish audit reports, registration numbers or financial totals until the documents exist and the foundation has agreed to publish them. When those documents are ready, they will appear on the <a href="/stories/#transparency">Stories and transparency page</a>.</p>
+      <p>Figures on this page come from foundation field records. If you need more detail on a program, write to <a href="mailto:{{ site.email }}">{{ site.email }}</a> and ask.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Become part of the transformation</h2>
+      <p>Every contribution helps build stronger, healthier and more independent communities.</p>
+      <div class="cta-actions">
+        <a class="btn btn-gold" href="/donate/">Support our mission</a>
+        <a class="btn btn-outline-light" href="/contact/">Ask a question</a>
+      </div>
+    </div>
+  </div>
+</section>

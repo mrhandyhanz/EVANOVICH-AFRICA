@@ -1,0 +1,66 @@
+{% from "components/icon.njk" import icon %}
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/assets/images/logo.png" width="560" height="394"
+             alt="I Know Evanovich Africa Foundation" class="footer-logo" loading="lazy">
+        <p>Restoring hope, faith and sustainable living to vulnerable children and families across Uganda.</p>
+        {%- if site.registration.number %}
+        <p class="footer-reg">Registered with {{ site.registration.authority }}: {{ site.registration.number }}</p>
+        {%- endif %}
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Explore</h2>
+        <ul class="footer-links">
+          {%- for item in site.navigation %}
+          <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+          {%- endfor %}
+          <li><a href="/donate/">Donate</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Our programs</h2>
+        <ul class="footer-links">
+          {%- for program in programs.programs %}
+          <li><a href="/programs/#{{ program.slug }}">{{ program.name }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Contact</h2>
+        <ul class="footer-contact">
+          <li>
+            {{ icon("mail") }}
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+          </li>
+          {%- if site.phone %}
+          <li>
+            {{ icon("phone") }}
+            <a href="tel:{{ site.phone | replace(' ', '') }}">{{ site.phone }}</a>
+          </li>
+          {%- endif %}
+          <li>{{ icon("pin") }}<span>{{ site.address.city }}, {{ site.address.country }}</span></li>
+          {%- if site.officeHours %}
+          <li>{{ icon("clock") }}<span>{{ site.officeHours }}</span></li>
+          {%- endif %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {% year %} {{ site.name }}. All rights reserved.</p>
+      <ul class="footer-legal">
+        <li><a href="/privacy-policy/">Privacy policy</a></li>
+        <li><a href="/terms/">Terms and conditions</a></li>
+        <li><a href="/donation-policy/">Donation and refund policy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<button class="back-to-top" type="button" aria-label="Back to top" data-back-to-top hidden>
+  {{ icon("arrow-up") }}
+</button>

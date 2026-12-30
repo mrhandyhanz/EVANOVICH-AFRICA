@@ -1,0 +1,19 @@
+{% macro picture(image, alt, opts) -%}
+{%- set o = opts or {} -%}
+{%- set m = imageManifest[image] -%}
+{%- if not m -%}
+  {# The build check in scripts/check-build.mjs fails on an unknown image key. #}
+  <!-- missing image: {{ image }} -->
+{%- endif %}
+<picture class="{{ o.wrapClass }}">
+  <source type="image/webp" srcset="{% for v in m.variants %}/assets/images/{{ v.webp }} {{ v.width }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ o.sizes or '100vw' }}">
+  <img src="/assets/images/photo/{{ image }}-800.jpg"
+       width="{{ m.width }}" height="{{ m.height }}"
+       alt="{{ alt }}"
+       loading="{{ o.loading or 'lazy' }}"
+       decoding="async"
+       {% if o.priority %}fetchpriority="high"{% endif %}
+       {% if o.class %}class="{{ o.class }}"{% endif %}
+       {% if o.id %}id="{{ o.id }}"{% endif %}>
+</picture>
+{%- endmacro %}

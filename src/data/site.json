@@ -1,0 +1,44 @@
+{
+  "name": "I Know Evanovich Africa Foundation",
+  "shortName": "Evanovich Africa",
+  "tagline": "Restoring hope and dignity to every child in Uganda.",
+  "description": "A faith-driven, community-led foundation working with families in Uganda on clean water, nutrition, healthcare and education.",
+  "url": "https://evanovichafrica.org",
+  "logo": "/assets/images/logo.png",
+  "email": "info@evanovichafrica.org",
+  "phone": "",
+  "address": {
+    "street": "",
+    "city": "Kampala",
+    "country": "Uganda"
+  },
+  "officeHours": "Monday to Friday, 8:00 to 17:00",
+  "registration": {
+    "number": "",
+    "authority": ""
+  },
+  "social": [],
+  "figuresNote": "Figures are supplied by the foundation from its field records. Detailed reports are being prepared for publication.",
+  "donation": {
+    "onlinePayments": false,
+    "cardGateway": "",
+    "mobileMoney": [],
+    "bank": {
+      "accountName": "",
+      "bankName": "",
+      "accountNumber": "",
+      "branch": ""
+    }
+  },
+  "contactForm": {
+    "endpoint": ""
+  },
+  "navigation": [
+    { "label": "Home", "url": "/", "key": "home" },
+    { "label": "About", "url": "/about/", "key": "about" },
+    { "label": "Programs", "url": "/programs/", "key": "programs" },
+    { "label": "Stories", "url": "/stories/", "key": "stories" },
+    { "label": "Gallery", "url": "/gallery/", "key": "gallery" },
+    { "label": "Contact", "url": "/contact/", "key": "contact" }
+  ]
+}

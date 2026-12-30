@@ -1,0 +1,31 @@
+{
+  "categories": [
+    { "key": "all", "label": "All photos" },
+    { "key": "water", "label": "Water" },
+    { "key": "education", "label": "Education" },
+    { "key": "nutrition", "label": "Nutrition" },
+    { "key": "community", "label": "Community" }
+  ],
+  "photos": [
+    { "image": "gg", "category": "water", "caption": "A mother and her son carry water containers home." },
+    { "image": "g", "category": "water", "caption": "Women wash clothes with water collected in buckets." },
+    { "image": "6", "category": "education", "caption": "A pupil writes at a desk under a classroom shelter." },
+    { "image": "w", "category": "education", "caption": "Children play a running game on the school field." },
+    { "image": "ff", "category": "education", "caption": "Children and visitors gather outside a school building." },
+    { "image": "img-20260420-wa0023", "category": "community", "caption": "Community members sit together outside a school." },
+    { "image": "aa", "category": "nutrition", "caption": "Women serve a hot meal to children from large bowls." },
+    { "image": "p", "category": "nutrition", "caption": "Volunteers hand out food at a community outreach." },
+    { "image": "q", "category": "nutrition", "caption": "Children queue for a meal served at a school veranda." },
+    { "image": "z", "category": "nutrition", "caption": "Volunteers serve food to children in a village." },
+    { "image": "cc", "category": "community", "caption": "A large community group gathers for a photograph." },
+    { "image": "f", "category": "community", "caption": "A crowd sits under a shelter during a community gathering." },
+    { "image": "y", "category": "community", "caption": "Villagers meet with visitors inside a community room." },
+    { "image": "5", "category": "community", "caption": "A community leader speaks to a gathered crowd." },
+    { "image": "nn", "category": "community", "caption": "Two young women stand at a brick building under construction." },
+    { "image": "jj", "category": "community", "caption": "Children and visitors pose together outside a family home." },
+    { "image": "h", "category": "community", "caption": "Visitors walk a village path with local children." },
+    { "image": "ii", "category": "community", "caption": "The group stops at the Uganda Equator landmark." },
+    { "image": "b", "category": "community", "caption": "A group rides on top of a field vehicle." },
+    { "image": "2", "category": "community", "caption": "Three young men stand together by the lake." }
+  ]
+}

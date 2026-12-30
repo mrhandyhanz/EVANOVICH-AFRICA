@@ -1,0 +1,68 @@
+{% from "components/icon.njk" import icon %}
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1F1A12">
+
+  <title>{% if titleTag %}{{ titleTag }}{% elif title %}{{ title }} | {{ site.name }}{% else %}{{ site.name }}{% endif %}</title>
+  <meta name="description" content="{{ description or site.description }}">
+
+  {%- if site.url %}
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  {%- endif %}
+
+  <meta property="og:type" content="{% if ogType %}{{ ogType }}{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{% if title %}{{ title }} | {{ site.name }}{% else %}{{ site.name }}{% endif %}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  {%- if site.url %}
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:image" content="{{ site.url }}/assets/images/photo/{{ ogImage or 'aa' }}-800.jpg">
+  {%- endif %}
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/assets/images/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/images/favicon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/assets/js/main.js" defer></script>
+
+  {%- if jsonLd !== false %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": {{ site.name | dump | safe }},
+    "url": {{ site.url | dump | safe }},
+    "logo": {{ (site.url + site.logo) | dump | safe }},
+    "description": {{ site.description | dump | safe }},
+    "email": {{ site.email | dump | safe }},
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": {{ site.address.city | dump | safe }},
+      "addressCountry": "UG"
+    },
+    "areaServed": { "@type": "Country", "name": "Uganda" }
+  }
+  </script>
+  {%- endif %}
+</head>
+<body class="{{ bodyClass }}">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+{% include "components/header.njk" %}
+
+  <main id="main-content" tabindex="-1">
+    {{ content | safe }}
+  </main>
+
+{% include "components/footer.njk" %}
+</body>
+</html>

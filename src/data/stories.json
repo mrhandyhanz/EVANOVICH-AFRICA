@@ -1,0 +1,88 @@
+{
+  "stories": [
+    {
+      "slug": "fresh-water-kamuli",
+      "category": "Water",
+      "title": "Fresh water reaches Kamuli District",
+      "date": "2026-05-24",
+      "location": "Kamuli District",
+      "image": "gg",
+      "imageAlt": "A mother and her young son carry yellow water containers along a village path.",
+      "summary": "The pump handles turned for the first time. Families in the area now collect safe water close to home.",
+      "body": [
+        "For years, the walk for water shaped the day. Women and children left early and returned late with heavy containers.",
+        "This month the community water point was handed over. Local committee members were trained on care and repair before the handover.",
+        "Families report shorter journeys and more time for school and garden work. We will keep checking the water point with the committee."
+      ]
+    },
+    {
+      "slug": "back-to-school-luwero",
+      "category": "Education",
+      "title": "Back-to-school distribution in Luwero",
+      "date": "2026-04-12",
+      "location": "Luwero",
+      "image": "ff",
+      "imageAlt": "Children and visitors gather outside a school building with a metal roof.",
+      "summary": "Three classrooms received books, mathematics kits and learning materials before the new term.",
+      "body": [
+        "The new term starts with the right tools. Books, pens and mathematics kits were handed to three classrooms.",
+        "Teachers listed what each class needed. The list guided what we bought, so materials match the lessons.",
+        "We will visit again mid-term to check how the materials are used and what is still missing."
+      ]
+    },
+    {
+      "slug": "school-feeding-launch",
+      "category": "Nutrition",
+      "title": "New school feeding initiative starts",
+      "date": "2026-03-08",
+      "location": "Central Uganda",
+      "image": "aa",
+      "imageAlt": "Women serve a hot meal to children from large bowls at a community gathering.",
+      "summary": "Children in partner schools now receive a daily hot meal, and teachers report better attendance.",
+      "body": [
+        "A meal at school keeps a child in class. The feeding initiative started with a small number of partner schools.",
+        "Local cooks prepare the food on site. Buying from nearby growers keeps money in the community.",
+        "Teachers report that children stay for afternoon lessons. We are tracking attendance to measure the change."
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "date": "May 2026",
+      "title": "Kamuli water point handed over",
+      "text": "Installation finished and the local water committee completed training."
+    },
+    {
+      "date": "April 2026",
+      "title": "Scholarship places expanded",
+      "text": "More children joined the sponsorship programme for the new term."
+    },
+    {
+      "date": "March 2026",
+      "title": "School feeding started",
+      "text": "Daily meal service began in the first group of partner schools."
+    }
+  ],
+  "transparency": [
+    {
+      "title": "Registration certificate",
+      "status": "pending",
+      "text": "The foundation is preparing its registration documents for publication."
+    },
+    {
+      "title": "Annual report",
+      "status": "pending",
+      "text": "No annual report has been published yet. This page will list it when ready."
+    },
+    {
+      "title": "Financial statements",
+      "status": "pending",
+      "text": "Financial statements are not yet published. Ask us for the current position by email."
+    },
+    {
+      "title": "Field updates",
+      "status": "available",
+      "text": "Project updates are published on the Stories page as they happen."
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+---
+layout: layouts/base.njk
+title: Donate
+description: "How to give to the I Know Evanovich Africa Foundation, what a gift can do, and what happens next."
+permalink: /donate/
+---
+{% from "components/icon.njk" import icon %}
+{% from "components/picture.njk" import picture %}
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Give with confidence</span>
+    <h1>Every gift creates lasting change</h1>
+    <p>Support clean water, education, nutrition and healthcare for vulnerable communities across Uganda.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="notice">
+      {{ icon("lock") }}
+      <div>
+        <h2>Online card payments are not enabled yet</h2>
+        <p>This website does not take card or mobile money payments at this moment. We will not pretend that a payment went through. Use the builder below to prepare your gift, and we will send you the correct payment details by email.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container donate-layout">
+    <div class="donate-panel">
+      <h2>Build your gift</h2>
+      <p class="muted">Choose an amount, a frequency and a program. Nothing is charged on this page.</p>
+
+      <div id="donation-builder" data-email="{{ site.email }}">
+        <fieldset class="fieldset">
+          <legend>How often</legend>
+          <div class="choice-group">
+            <label class="choice">
+              <input type="radio" name="frequency" value="one-time" checked>
+              <span>One-time gift</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="frequency" value="monthly">
+              <span>Monthly gift</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Amount in US dollars</legend>
+          <div class="amount-grid">
+            <label class="choice"><input type="radio" name="amount" value="25" checked><span>US$25</span></label>
+            <label class="choice"><input type="radio" name="amount" value="50"><span>US$50</span></label>
+            <label class="choice"><input type="radio" name="amount" value="100"><span>US$100</span></label>
+            <label class="choice"><input type="radio" name="amount" value="250"><span>US$250</span></label>
+          </div>
+          <div class="form-field mt-05">
+            <label for="custom-amount">Or enter another amount</label>
+            <input type="number" id="custom-amount" name="custom-amount" min="1" step="1" inputmode="numeric" placeholder="For example 30">
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Program</legend>
+          <div class="form-field">
+            <label class="visually-hidden" for="donation-purpose">Program</label>
+            <select id="donation-purpose" name="purpose">
+              <option>Where it is needed most</option>
+              {%- for program in programs.programs %}
+              <option>{{ program.name }}</option>
+              {%- endfor %}
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Preferred payment method</legend>
+          <div class="choice-group">
+            <label class="choice"><input type="radio" name="method" value="bank transfer" checked><span>Bank transfer</span></label>
+            <label class="choice"><input type="radio" name="method" value="MTN Mobile Money"><span>MTN Mobile Money</span></label>
+            <label class="choice"><input type="radio" name="method" value="Airtel Money"><span>Airtel Money</span></label>
+            <label class="choice"><input type="radio" name="method" value="card"><span>Card</span></label>
+          </div>
+        </fieldset>
+
+        <p class="donate-summary" id="donation-summary">Your choice: <strong>US$25</strong>, one-time, for <strong>Where it is needed most</strong>.</p>
+
+        <div class="hero-actions mt-125">
+          <a class="btn btn-gold" id="donation-email" href="mailto:{{ site.email }}">
+            {{ icon("mail") }} Request payment details
+          </a>
+        </div>
+        <p class="small-note mt-075">This opens your email app with your choices filled in. You send it yourself. We reply with the correct account or mobile money details.</p>
+      </div>
+    </div>
+
+    <aside class="donate-panel">
+      <h2>What happens next</h2>
+      <ul class="trust-list">
+        <li>{{ icon("mail") }}<span>You send your choices to us by email.</span></li>
+        <li>{{ icon("shield") }}<span>We reply from the official foundation address with payment details.</span></li>
+        <li>{{ icon("check") }}<span>You give through your own bank or mobile money app.</span></li>
+        <li>{{ icon("file") }}<span>We confirm your gift by email and tell you which project it supports.</span></li>
+      </ul>
+
+      <h3 class="form-label mt-175">Payment methods</h3>
+      <ul class="payment-list">
+        <li>Bank transfer <span>Available on request</span></li>
+        <li>MTN Mobile Money <span>Available on request</span></li>
+        <li>Airtel Money <span>Available on request</span></li>
+        <li>Card <span>Not available yet</span></li>
+      </ul>
+
+      <div class="notice mt-15">
+        {{ icon("file") }}
+        <div>
+          <h3>Never send card details by email</h3>
+          <p>We will never ask for your card number, PIN or one-time password in an email.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Your donation at work</h2>
+      <p>Examples of how support is used.</p>
+    </div>
+    <div class="impact-cards">
+      <article class="impact-card">
+        <strong>US$25</strong>
+        <p>School meals and learning supplies for vulnerable children.</p>
+      </article>
+      <article class="impact-card">
+        <strong>US$75</strong>
+        <p>Support for a community medical outreach and transport to care.</p>
+      </article>
+      <article class="impact-card">
+        <strong>US$150</strong>
+        <p>Repair materials and maintenance for a rural water point.</p>
+      </article>
+    </div>
+    <p class="stats-note">These are examples, not fixed prices. Costs change with location and season.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Questions before you give?</h2>
+      <p>Ask us anything about our work, our records or your gift.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-gold" href="/contact/">Contact the team</a>
+      <a class="btn btn-outline" href="/donation-policy/">Read the donation policy</a>
+    </div>
+  </div>
+</section>

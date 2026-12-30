@@ -1,0 +1,108 @@
+---
+layout: layouts/base.njk
+title: Contact us
+description: "Contact the I Know Evanovich Africa Foundation about our programs, partnerships or your donation."
+permalink: /contact/
+---
+{% from "components/icon.njk" import icon %}
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Contact us</span>
+    <h1>Let&rsquo;s build hope together</h1>
+    <p>Questions, partnerships or support enquiries? We would like to hear from you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-layout">
+    <aside class="contact-panel">
+      <h2>Reach us</h2>
+      <ul class="contact-list">
+        <li>
+          {{ icon("mail") }}
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+          </div>
+        </li>
+        <li>
+          {{ icon("pin") }}
+          <div>
+            <strong>Where we work</strong>
+            <span>{{ site.address.city }}, {{ site.address.country }}</span>
+          </div>
+        </li>
+        <li>
+          {{ icon("clock") }}
+          <div>
+            <strong>Office hours</strong>
+            <span>{{ site.officeHours }}</span>
+          </div>
+        </li>
+      </ul>
+      <p class="small-note mt-15">We do not publish a street address or a phone number until the foundation confirms them. Email is the fastest way to reach us.</p>
+    </aside>
+
+    <div class="form-card">
+      <h2 class="mb-035">Send a message</h2>
+      <p class="small-note mb-125">Fields marked with an asterisk are required.</p>
+
+      <form id="contact-form" data-endpoint="{{ site.contactForm.endpoint }}" data-email="{{ site.email }}" novalidate>
+        <div class="form-grid">
+          <div class="field-row">
+            <div class="form-field">
+              <label for="name">Full name <span aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" required
+                     aria-describedby="name-error">
+              <span class="field-error" id="name-error" aria-live="polite"></span>
+            </div>
+            <div class="form-field">
+              <label for="email">Email address <span aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required
+                     aria-describedby="email-error">
+              <span class="field-error" id="email-error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="subject">Subject <span aria-hidden="true">*</span></label>
+            <input type="text" id="subject" name="subject" required aria-describedby="subject-error">
+            <span class="field-error" id="subject-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="message">Message <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="7" required
+                      aria-describedby="message-error message-hint"></textarea>
+            <span class="hint" id="message-hint">At least 20 characters. Do not include card details.</span>
+            <span class="field-error" id="message-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-block">Send message</button>
+        </div>
+
+        <div class="form-status" id="contact-status" role="status" tabindex="-1" hidden></div>
+      </form>
+
+      <p class="small-note mt-1">This form does not send email by itself. If no message service is configured, it prepares an email for you to send from your own email app.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Before you write</h2>
+      <p>These answers cover most questions.</p>
+    </div>
+    <div class="prose">
+      <h3>How do I give?</h3>
+      <p>Read the <a href="/donate/">donation page</a>. It explains each step and how to request payment details.</p>
+      <h3>Can I visit?</h3>
+      <p>Write to us with your dates and your reason for visiting. We reply with what is possible.</p>
+      <h3>Can I see your records?</h3>
+      <p>The <a href="/stories/#transparency">transparency page</a> lists every document we plan to publish and its current status.</p>
+    </div>
+  </div>
+</section>

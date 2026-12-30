@@ -1,0 +1,75 @@
+---
+layout: layouts/base.njk
+title: Gallery
+description: "Photographs from the I Know Evanovich Africa Foundation's work with communities in Uganda."
+permalink: /gallery/
+---
+{% from "components/icon.njk" import icon %}
+{% from "components/picture.njk" import picture %}
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Capturing hope in action</span>
+    <h1>Our impact gallery</h1>
+    <p>Real photographs from water, education, nutrition and community visits in Uganda. Select a photo to see it larger.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-bar" role="group" aria-label="Filter photos by topic">
+      {%- for category in gallery.categories %}
+      <button class="filter-btn" type="button" data-filter="{{ category.key }}"
+              aria-pressed="{{ 'true' if category.key == 'all' else 'false' }}">{{ category.label }}</button>
+      {%- endfor %}
+    </div>
+
+    <p class="gallery-status" data-gallery-status aria-live="polite">{{ gallery.photos.length }} photos shown.</p>
+
+    <div class="gallery-grid" data-gallery>
+      {%- for photo in gallery.photos %}
+      <button class="gallery-item" type="button" data-category="{{ photo.category }}"
+              data-caption="{{ photo.caption }}"
+              data-full="/assets/images/photo/{{ photo.image }}-1200.webp"
+              aria-label="Open photo: {{ photo.caption }}">
+        {{ picture(photo.image, photo.caption, { sizes: "(max-width: 560px) 92vw, (max-width: 900px) 45vw, 22vw" }) }}
+        <span class="gallery-caption" aria-hidden="true">{{ photo.caption }}</span>
+      </button>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <button class="lightbox-btn lightbox-close" type="button" data-lightbox-close aria-label="Close photo viewer">
+    {{ icon("close") }}
+  </button>
+  <figure class="lightbox-figure">
+    <img data-lightbox-image src="/assets/images/photo/{{ gallery.photos[0].image }}-1200.webp" alt="" width="1200" height="800">
+    <figcaption class="lightbox-caption">
+      <span data-lightbox-caption></span>
+      <span class="lightbox-counter" data-lightbox-counter></span>
+    </figcaption>
+  </figure>
+  <div class="lightbox-controls">
+    <button class="lightbox-btn" type="button" data-lightbox-prev>
+      {{ icon("chevron-left") }} Previous
+    </button>
+    <button class="lightbox-btn" type="button" data-lightbox-next>
+      Next {{ icon("chevron-right") }}
+    </button>
+  </div>
+</dialog>
+
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Become part of the story</h2>
+      <p>Together we can keep restoring hope, dignity, education, health and clean water to vulnerable communities across Uganda.</p>
+      <div class="cta-actions">
+        <a class="btn btn-gold" href="/donate/">Support a project</a>
+        <a class="btn btn-outline-light" href="/stories/">Read field updates</a>
+      </div>
+    </div>
+  </div>
+</section>

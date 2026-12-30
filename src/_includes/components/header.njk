@@ -1,0 +1,46 @@
+{% from "components/icon.njk" import icon %}
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="I Know Evanovich Africa Foundation, home page">
+      <span class="brand-kicker">I Know</span>
+      <span class="brand-name">Evanovich Africa</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Main navigation">
+      <ul class="primary-nav-list">
+        {%- for item in site.navigation %}
+        <li>
+          <a href="{{ item.url }}"{% if page.url | isActive(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-gold btn-sm header-donate" href="/donate/">Donate</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
+              aria-label="Open menu" data-menu-toggle>
+        {{ icon("menu") }}
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu-panel" id="mobile-menu" data-mobile-menu hidden>
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-nav-list">
+        {%- for item in site.navigation %}
+        <li>
+          <a href="{{ item.url }}"{% if page.url | isActive(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        </li>
+        {%- endfor %}
+        <li><a class="btn btn-gold mobile-donate" href="/donate/">Donate now</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-contact">
+      <a href="mailto:{{ site.email }}">{{ icon("mail") }} {{ site.email }}</a>
+      {%- if site.phone %}
+      <a href="tel:{{ site.phone | replace(' ', '') }}">{{ icon("phone") }} {{ site.phone }}</a>
+      {%- endif %}
+    </div>
+  </div>
+</header>

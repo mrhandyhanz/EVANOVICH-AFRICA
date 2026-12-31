@@ -24,7 +24,7 @@ permalink: /donation-policy/
     <p>Last updated: {{ page.date | readableDate }}.</p>
 
     <h2>How to give</h2>
-    <p>This website does not take payments. To give, use the <a href="/donate/">donation page</a> to prepare your choices, then send them to us by email. We reply from the official foundation address with the correct bank or mobile money details.</p>
+    <p>This website does not take payments. To give, use the <a href="{{ url('/donate/') }}">donation page</a> to prepare your choices, then send them to us by email. We reply from the official foundation address with the correct bank or mobile money details.</p>
     <p>We will never ask for your card number, PIN or one-time password in an email.</p>
 
     <h2>What your gift supports</h2>
@@ -41,6 +41,6 @@ permalink: /donation-policy/
     <p>Monthly gifts are arranged by email. To stop or change one, write to us. We stop it from the next month.</p>
 
     <h2>Questions</h2>
-    <p>Write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>. See also the <a href="/privacy-policy/">privacy policy</a> and the <a href="/terms/">terms and conditions</a>.</p>
+    <p>Write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>. See also the <a href="{{ url('/privacy-policy/') }}">privacy policy</a> and the <a href="{{ url('/terms/') }}">terms and conditions</a>.</p>
   </div>
 </section>

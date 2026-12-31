@@ -9,6 +9,21 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Escape text before it goes into innerHTML.
+  var escapeHtml = function (value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  };
+
+  // "Clean Water" -> "clean-water" (used to match ?program= links).
+  var slugify = function (value) {
+    return String(value)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  };
+
   /* ---------------------------------------------------------------------
      Header: shadow on scroll and mobile menu
      --------------------------------------------------------------------- */
@@ -314,7 +329,10 @@
       var amount = builder.querySelector('input[name="amount"]:checked');
       var method = builder.querySelector('input[name="method"]:checked');
       var value = amount ? amount.value : "";
-      if (customAmount && customAmount.value.trim() !== "") value = customAmount.value.trim();
+      var custom = customAmount ? customAmount.value.trim() : "";
+      // Use the custom amount only when it is a valid positive number.
+      if (custom !== "" && Number(custom) > 0) value = custom;
+      else if (custom !== "") value = "";
 
       return {
         frequency: frequency ? frequency.value : "one-time",
@@ -344,11 +362,11 @@
       if (summaryOut) {
         summaryOut.innerHTML =
           "Your choice: <strong>" +
-          (data.amount ? "US$" + data.amount : "amount not set") +
+          (data.amount ? "US$" + escapeHtml(data.amount) : "amount not set") +
           "</strong>, " +
-          data.frequency +
+          escapeHtml(data.frequency) +
           ", for <strong>" +
-          data.purpose +
+          escapeHtml(data.purpose) +
           "</strong>.";
       }
       if (emailLink && email) {
@@ -368,6 +386,9 @@
         presetAmounts.forEach(function (input) {
           input.checked = false;
         });
+      } else if (event.target.name === "amount" && customAmount) {
+        // Choosing a preset amount replaces the custom amount.
+        customAmount.value = "";
       }
       updateSummary();
     });
@@ -384,6 +405,19 @@
     // Silence unused-variable linting for frequencyInputs/methods.
     void frequencyInputs;
     void methods;
+
+    // A program button links here as /donate/?program=clean-water.
+    // Preselect that program so the button does the expected thing.
+    if (purposeSelect && window.location.search) {
+      var wanted = new URLSearchParams(window.location.search).get("program");
+      if (wanted) {
+        var options = Array.prototype.slice.call(purposeSelect.options);
+        var match = options.filter(function (option) {
+          return slugify(option.text) === slugify(wanted);
+        })[0];
+        if (match) purposeSelect.value = match.value;
+      }
+    }
 
     updateSummary();
   }
@@ -482,7 +516,7 @@
           "This site does not send email by itself. Open your email app below to send the message. Nothing is sent until you press send there.",
           '<p><a class="btn btn-gold" href="' + mailto + '">Open email app</a></p>' +
             '<p class="small-note">Or write to us directly at ' +
-            (contactForm.getAttribute("data-email") || "") +
+            escapeHtml(contactForm.getAttribute("data-email") || "") +
             ".</p>"
         );
         return;
@@ -503,7 +537,7 @@
           setStatus(
             "ok",
             "Message sent",
-            "Thank you, " + name + ". We have your message and will reply to " + emailValue + "."
+            "Thank you, " + escapeHtml(name) + ". We have your message and will reply to " + escapeHtml(emailValue) + "."
           );
         })
         .catch(function () {
@@ -511,7 +545,7 @@
             "error",
             "Message not sent",
             "Something went wrong. Please try again, or email us directly at " +
-              (contactForm.getAttribute("data-email") || "") +
+              escapeHtml(contactForm.getAttribute("data-email") || "") +
               "."
           );
         })

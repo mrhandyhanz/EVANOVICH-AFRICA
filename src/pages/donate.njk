@@ -81,7 +81,7 @@ permalink: /donate/
             <label class="choice"><input type="radio" name="method" value="bank transfer" checked><span>Bank transfer</span></label>
             <label class="choice"><input type="radio" name="method" value="MTN Mobile Money"><span>MTN Mobile Money</span></label>
             <label class="choice"><input type="radio" name="method" value="Airtel Money"><span>Airtel Money</span></label>
-            <label class="choice"><input type="radio" name="method" value="card"><span>Card</span></label>
+            <label class="choice"><input type="radio" name="method" value="card" disabled><span>Card (not available yet)</span></label>
           </div>
         </fieldset>
 
@@ -155,8 +155,8 @@ permalink: /donate/
       <p>Ask us anything about our work, our records or your gift.</p>
     </div>
     <div class="cta-actions">
-      <a class="btn btn-gold" href="/contact/">Contact the team</a>
-      <a class="btn btn-outline" href="/donation-policy/">Read the donation policy</a>
+      <a class="btn btn-gold" href="{{ url('/contact/') }}">Contact the team</a>
+      <a class="btn btn-outline" href="{{ url('/donation-policy/') }}">Read the donation policy</a>
     </div>
   </div>
 </section>

@@ -88,7 +88,7 @@ The originals are never modified or published. The build needs ImageMagick (`mag
 All items are empty or `false` by default. The site works and stays honest without them.
 
 1. **Contact details** — `site.json`: `phone`, `address.street`, `registration.number`, `registration.authority`. Empty fields are not rendered. Social links: add `{ "label": "...", "url": "..." }` to `social` and add a small block to `footer.njk` once verified.
-2. **Domain** — `site.json` → `url`. The current value `https://evanovichafrica.org` is an assumption based on the email domain. Change it before launch so canonical, Open Graph, sitemap and robots.txt are correct.
+2. **Domain** — `site.json` → `url`. The current value is the live GitHub Pages address `https://mrhandyhanz.github.io/EVANOVICH-AFRICA` so canonical, Open Graph, sitemap and robots.txt match the published site. When a custom domain is connected, change `url`, set `BASE_PATH: /` in `.github/workflows/deploy.yml`, and rebuild.
 3. **Contact form delivery** — `site.json` → `contactForm.endpoint`. Set this to a form-to-email endpoint that accepts `POST` JSON `{ name, email, subject, message }` (for example Formspree, Basin or your own function). When it is empty, the form validates and then prepares a `mailto:` message for the visitor to send. Nothing is faked.
 4. **Donations** — `site.json` → `donation`. The site does not take payments and says so. The donation page builds a gift summary and a pre-filled email. When the foundation has a gateway (MTN Mobile Money, Airtel Money, Flutterwave, Paystack, PayPal, Stripe), update `donate.njk` and `main.js`:
    - set `donation.onlinePayments` to `true` and put real payment links in `donation.mobileMoney` or `donation.cardGateway`;
@@ -104,7 +104,14 @@ The output is the `_site/` folder. Any static host works.
 
 **Netlify / Cloudflare Pages:** build command `npm run build`, publish directory `_site`. Build image must include ImageMagick, or commit `src/assets/images/photo/` and use `npx eleventy` as the build command.
 
-**GitHub Pages:** run `npm run build` and publish `_site/` (for example with an Actions workflow). Because the site uses absolute paths (`/assets/...`), it must be served from the domain root.
+**GitHub Pages (project site, automatic):** `.github/workflows/deploy.yml` builds the site on every push to `main` and deploys `_site/` with GitHub Actions. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The workflow builds with `BASE_PATH=/EVANOVICH-AFRICA/` so every link, image and asset works under `https://mrhandyhanz.github.io/EVANOVICH-AFRICA/`. To build locally for that address, use the same `BASE_PATH` value:
+
+```bash
+BASE_PATH=/EVANOVICH-AFRICA/ npm run build
+BASE_PATH=/EVANOVICH-AFRICA/ npm run qa
+```
+
+For a custom domain or user site served from the root, set `BASE_PATH` to `/` (the default). The site does not need ImageMagick on the build machine because the optimized photos are committed.
 
 **Any web server (Apache, Nginx, cPanel):** upload the contents of `_site/`. Suggested caching rules:
 

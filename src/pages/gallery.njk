@@ -30,7 +30,7 @@ permalink: /gallery/
       {%- for photo in gallery.photos %}
       <button class="gallery-item" type="button" data-category="{{ photo.category }}"
               data-caption="{{ photo.caption }}"
-              data-full="/assets/images/photo/{{ photo.image }}-1200.webp"
+              data-full="{{ url('/assets/images/photo/' + photo.image + '-1200.webp') }}"
               aria-label="Open photo: {{ photo.caption }}">
         {{ picture(photo.image, photo.caption, { sizes: "(max-width: 560px) 92vw, (max-width: 900px) 45vw, 22vw" }) }}
         <span class="gallery-caption" aria-hidden="true">{{ photo.caption }}</span>
@@ -45,7 +45,7 @@ permalink: /gallery/
     {{ icon("close") }}
   </button>
   <figure class="lightbox-figure">
-    <img data-lightbox-image src="/assets/images/photo/{{ gallery.photos[0].image }}-1200.webp" alt="" width="1200" height="800">
+    <img data-lightbox-image src="{{ url('/assets/images/photo/' + gallery.photos[0].image + '-1200.webp') }}" alt="" width="1200" height="800">
     <figcaption class="lightbox-caption">
       <span data-lightbox-caption></span>
       <span class="lightbox-counter" data-lightbox-counter></span>
@@ -67,8 +67,8 @@ permalink: /gallery/
       <h2>Become part of the story</h2>
       <p>Together we can keep restoring hope, dignity, education, health and clean water to vulnerable communities across Uganda.</p>
       <div class="cta-actions">
-        <a class="btn btn-gold" href="/donate/">Support a project</a>
-        <a class="btn btn-outline-light" href="/stories/">Read field updates</a>
+        <a class="btn btn-gold" href="{{ url('/donate/') }}">Support a project</a>
+        <a class="btn btn-outline-light" href="{{ url('/stories/') }}">Read field updates</a>
       </div>
     </div>
   </div>

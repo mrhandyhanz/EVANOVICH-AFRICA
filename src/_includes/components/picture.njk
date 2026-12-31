@@ -6,8 +6,8 @@
   <!-- missing image: {{ image }} -->
 {%- endif %}
 <picture class="{{ o.wrapClass }}">
-  <source type="image/webp" srcset="{% for v in m.variants %}/assets/images/{{ v.webp }} {{ v.width }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ o.sizes or '100vw' }}">
-  <img src="/assets/images/photo/{{ image }}-800.jpg"
+  <source type="image/webp" srcset="{% for v in m.variants %}{{ url('/assets/images/' + v.webp) }} {{ v.width }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ o.sizes or '100vw' }}">
+  <img src="{{ url('/assets/images/photo/' + image + '-800.jpg') }}"
        width="{{ m.width }}" height="{{ m.height }}"
        alt="{{ alt }}"
        loading="{{ o.loading or 'lazy' }}"

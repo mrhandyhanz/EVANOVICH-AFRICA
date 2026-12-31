@@ -7,6 +7,14 @@ import fs from "node:fs";
 import path from "node:path";
 
 const base = process.env.BASE_URL || "http://localhost:8080";
+// Same base path rule as .eleventy.js (use BASE_PATH=/EVANOVICH-AFRICA/ for the Pages sub-path).
+function normalizeBase(value) {
+  let p = String(value || "/").trim();
+  if (!p.startsWith("/")) p = "/" + p;
+  if (!p.endsWith("/")) p += "/";
+  return p.replace(/\/{2,}/g, "/");
+}
+const basePath = normalizeBase(process.env.BASE_PATH);
 const outDir = path.resolve(import.meta.dirname, "..", "qa");
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -203,7 +211,13 @@ for (const [name, url] of pages) {
   const page = await newPage(context);
   await page.goto(base + "/programs/", { waitUntil: "domcontentloaded" });
   const href = await page.locator("#clean-water a.btn-gold").getAttribute("href");
-  if (href !== "/donate/?program=clean-water") problems.push(`program CTA href is "${href}"`);
+  const expectedHref = basePath + "donate/?program=clean-water";
+  if (href !== expectedHref) problems.push(`program CTA href is "${href}"`);
+  await page.goto(base + "/donate/?program=clean-water", { waitUntil: "domcontentloaded" });
+  const selected = await page.locator("#donation-purpose").inputValue();
+  const summaryText = await page.locator("#donation-summary").innerText();
+  if (selected !== "Clean Water" || !summaryText.includes("Clean Water"))
+    problems.push(`program link did not preselect Clean Water (got "${selected}")`);
   results.push("program CTA ok");
   await context.close();
 }

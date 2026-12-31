@@ -14,8 +14,8 @@ permalink: /
       <h1>Restoring hope and dignity to every child in Uganda.</h1>
       <p>We work with families and local leaders to bring clean water, steady nutrition, medical care and quality education to communities that need it most.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="/donate/">Support our mission {{ icon("arrow-right") }}</a>
-        <a class="btn btn-outline" href="/programs/">Explore our programs</a>
+        <a class="btn btn-gold" href="{{ url('/donate/') }}">Support our mission {{ icon("arrow-right") }}</a>
+        <a class="btn btn-outline" href="{{ url('/programs/') }}">Explore our programs</a>
       </div>
       <ul class="hero-checks">
         <li>{{ icon("check") }} Community led</li>
@@ -60,7 +60,7 @@ permalink: /
       <h2 class="mt-05">Care that starts with the community</h2>
       <p>The foundation exists to restore dignity, opportunity and sustainable living to vulnerable children and families across Uganda.</p>
       <p>Our work is inspired by Christian values of compassion, stewardship and service. Local leaders tell us what is needed, and local committees stay in charge after a project is handed over.</p>
-      <a class="btn btn-dark" href="/about/">Read our story {{ icon("arrow-right") }}</a>
+      <a class="btn btn-dark" href="{{ url('/about/') }}">Read our story {{ icon("arrow-right") }}</a>
     </div>
     <div class="intro-media">
       {{ picture("cc", "A large community group gathers for a photograph on a green field.", { sizes: "(max-width: 900px) 92vw, 45vw" }) }}
@@ -85,7 +85,7 @@ permalink: /
         </span>
         <h3>{{ program.name }}</h3>
         <p>{{ program.short }}</p>
-        <a class="text-link" href="/programs/#{{ program.slug }}">See this program {{ icon("arrow-right") }}</a>
+        <a class="text-link" href="{{ url('/programs/#') }}{{ program.slug }}">See this program {{ icon("arrow-right") }}</a>
       </article>
       {%- endfor %}
     </div>
@@ -98,7 +98,7 @@ permalink: /
       <span class="eyebrow">Your gift at work</span>
       <h2 class="mt-05">See what a gift can do</h2>
       <p class="lead">Move the slider to see one example for each level. These are examples of our work, not a price list.</p>
-      <a class="text-link" href="/donate/">Go to the donation page {{ icon("arrow-right") }}</a>
+      <a class="text-link" href="{{ url('/donate/') }}">Go to the donation page {{ icon("arrow-right") }}</a>
     </div>
     <div class="impact-box">
       <label for="impact-slider">Choose a gift level</label>
@@ -131,7 +131,7 @@ permalink: /
           </div>
           <h3>{{ story.title }}</h3>
           <p>{{ story.summary }}</p>
-          <a class="text-link" href="/stories/#{{ story.slug }}">Read the update {{ icon("arrow-right") }}</a>
+          <a class="text-link" href="{{ url('/stories/#') }}{{ story.slug }}">Read the update {{ icon("arrow-right") }}</a>
         </div>
       </article>
       {%- endfor %}
@@ -146,22 +146,22 @@ permalink: /
       <p>Real photographs from visits to partner communities.</p>
     </div>
     <div class="photo-strip">
-      <a href="/gallery/" aria-label="Open the photo gallery">
+      <a href="{{ url('/gallery/') }}" aria-label="Open the photo gallery">
         {{ picture("gg", "A mother and her son carry water containers home.", { sizes: "16vw" }) }}
       </a>
-      <a href="/gallery/" aria-label="Open the photo gallery">
+      <a href="{{ url('/gallery/') }}" aria-label="Open the photo gallery">
         {{ picture("6", "A pupil writes at a desk under a classroom shelter.", { sizes: "16vw" }) }}
       </a>
-      <a href="/gallery/" aria-label="Open the photo gallery">
+      <a href="{{ url('/gallery/') }}" aria-label="Open the photo gallery">
         {{ picture("p", "Volunteers hand out food at a community outreach.", { sizes: "16vw" }) }}
       </a>
-      <a href="/gallery/" aria-label="Open the photo gallery">
+      <a href="{{ url('/gallery/') }}" aria-label="Open the photo gallery">
         {{ picture("y", "Villagers meet with visitors inside a community room.", { sizes: "16vw" }) }}
       </a>
-      <a href="/gallery/" aria-label="Open the photo gallery">
+      <a href="{{ url('/gallery/') }}" aria-label="Open the photo gallery">
         {{ picture("ff", "Children and visitors gather outside a school building.", { sizes: "16vw" }) }}
       </a>
-      <a href="/gallery/" aria-label="Open the photo gallery">
+      <a href="{{ url('/gallery/') }}" aria-label="Open the photo gallery">
         {{ picture("w", "Children play a running game on the school field.", { sizes: "16vw" }) }}
       </a>
     </div>
@@ -183,8 +183,8 @@ permalink: /
       <h2>Help write the next story</h2>
       <p>Every gift goes to work in a community in Uganda. Read how giving works on our donation page before you decide.</p>
       <div class="cta-actions">
-        <a class="btn btn-gold" href="/donate/">Donate today</a>
-        <a class="btn btn-outline-light" href="/contact/">Talk to us</a>
+        <a class="btn btn-gold" href="{{ url('/donate/') }}">Donate today</a>
+        <a class="btn btn-outline-light" href="{{ url('/contact/') }}">Talk to us</a>
       </div>
     </div>
   </div>

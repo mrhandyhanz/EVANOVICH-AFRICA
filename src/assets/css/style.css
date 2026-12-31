@@ -1746,6 +1746,15 @@ button {
   outline-offset: 2px;
 }
 
+.choice input:disabled {
+  cursor: not-allowed;
+}
+
+.choice input:disabled + span {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .fieldset {
   margin: 0 0 1.25rem;
   padding: 0;

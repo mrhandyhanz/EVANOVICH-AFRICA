@@ -3,6 +3,38 @@
 Date: 16 December 2026
 Scope: rebuild of the seven original pages, three policy pages, a 404 page, robots, sitemap, and the shared layout.
 
+## Fix pass — 31 December 2026
+
+Scope: fix inactive buttons and other defects found on the published GitHub Pages site and in the new Eleventy site.
+
+### Root cause of the inactive buttons
+
+- GitHub Pages was still serving the old static HTML from an earlier deployment. The new Eleventy site builds to `_site/`, which is ignored by Git, and the old root files were moved to `legacy/`. The Pages build for the new commit was stuck in "building" and never published the new site.
+- The new templates also used root-only paths (`/assets/...`, `/about/`). On the project site `https://mrhandyhanz.github.io/EVANOVICH-AFRICA/`, those paths point to the wrong place, so CSS, JavaScript, images and navigation would fail and every JS button would be inactive.
+
+### Changes made
+
+| Issue | Fix |
+|---|---|
+| Live site served old pages with dead `href="#"` buttons, dead hero buttons and a broken donation/contact form | Added `.github/workflows/deploy.yml` to build and deploy `_site/` to GitHub Pages on every push to `main` (needs Pages source set to **GitHub Actions**) |
+| Root-only paths break on the GitHub Pages project sub-path | Added a `BASE_PATH` build setting and a `url()` template helper in `.eleventy.js`. Every internal link, asset, image variant, favicon and gallery/lightbox path now uses it. Canonical, Open Graph, JSON-LD, sitemap and robots use the live address `https://mrhandyhanz.github.io/EVANOVICH-AFRICA` |
+| "Support Healthcare / Clean Water / Nutrition / Education" buttons went to the donate page but ignored the chosen program | Donation script now reads `?program=...` and preselects that program in the form |
+| Donation builder: after typing a custom amount, choosing a preset amount was ignored because the custom field was not cleared | Choosing a preset amount now clears the custom field |
+| Donation builder: a custom amount of `0` or a negative number was shown as a valid gift | Custom amount is used only when it is a positive number |
+| Donation builder: "Card" could be chosen although the page says card is not available | Card option is disabled and labelled "Card (not available yet)" |
+| Contact form put the visitor's name and email into HTML without escaping | Added HTML escaping for all visitor text shown in status messages |
+| About page button "See our transparency work" went to the top of Stories instead of the transparency section | Link now goes to `/stories/#transparency` |
+| `robots.txt` disallow path was root-only | Uses `basePath` now |
+| Quality scripts assumed a root build | `check-build.mjs` and `qa-browser.mjs` now accept `BASE_PATH`, check that every root-relative URL uses it, and test the program preselect on the donate page |
+
+### Verification
+
+- Root build (`npm run build`) and `npm run qa`: pass (11 pages, 476 links, 51 images, HTML validation clean).
+- Sub-path build (`BASE_PATH=/EVANOVICH-AFRICA/ npm run build` and `BASE_PATH=/EVANOVICH-AFRICA/ npm run qa`): pass.
+- Browser checks (`qa-browser.mjs`) on the built site served at a local `/EVANOVICH-AFRICA/` path: all 11 pages load, all images load, no console errors, no horizontal overflow; mobile menu, counters, slider, gallery filters, lightbox, contact form, donation builder and program CTA pass.
+- Extra browser checks: custom amount → preset switch, zero custom amount rejection, disabled Card option, and `?program=education` preselection pass.
+- Not checked: the live GitHub Pages URL in a browser after deployment. The workflow and Pages source change still need to finish before the live site updates.
+
 ## 1. Result
 
 | Check | Tool | Result |

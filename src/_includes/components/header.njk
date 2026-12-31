@@ -1,7 +1,7 @@
 {% from "components/icon.njk" import icon %}
 <header class="site-header" data-header>
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="I Know Evanovich Africa Foundation, home page">
+    <a class="brand" href="{{ url('/') }}" aria-label="I Know Evanovich Africa Foundation, home page">
       <span class="brand-kicker">I Know</span>
       <span class="brand-name">Evanovich Africa</span>
     </a>
@@ -10,14 +10,14 @@
       <ul class="primary-nav-list">
         {%- for item in site.navigation %}
         <li>
-          <a href="{{ item.url }}"{% if page.url | isActive(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          <a href="{{ url(item.url) }}"{% if page.url | isActive(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
         </li>
         {%- endfor %}
       </ul>
     </nav>
 
     <div class="header-actions">
-      <a class="btn btn-gold btn-sm header-donate" href="/donate/">Donate</a>
+      <a class="btn btn-gold btn-sm header-donate" href="{{ url('/donate/') }}">Donate</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
               aria-label="Open menu" data-menu-toggle>
         {{ icon("menu") }}
@@ -30,10 +30,10 @@
       <ul class="mobile-nav-list">
         {%- for item in site.navigation %}
         <li>
-          <a href="{{ item.url }}"{% if page.url | isActive(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          <a href="{{ url(item.url) }}"{% if page.url | isActive(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
         </li>
         {%- endfor %}
-        <li><a class="btn btn-gold mobile-donate" href="/donate/">Donate now</a></li>
+        <li><a class="btn btn-gold mobile-donate" href="{{ url('/donate/') }}">Donate now</a></li>
       </ul>
     </nav>
     <div class="mobile-contact">

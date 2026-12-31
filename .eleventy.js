@@ -2,9 +2,29 @@ const path = require("node:path");
 
 const imageManifest = require("./src/data/image-manifest.json");
 
+// The site can be served from the domain root ("/") or from a sub-path such as
+// a GitHub Pages project site ("/EVANOVICH-AFRICA/"). Set BASE_PATH at build time.
+function normalizeBase(value) {
+  let base = String(value || "/").trim();
+  if (!base.startsWith("/")) base = "/" + base;
+  if (!base.endsWith("/")) base += "/";
+  return base.replace(/\/{2,}/g, "/");
+}
+
+const basePath = normalizeBase(process.env.BASE_PATH);
+
 module.exports = function (eleventyConfig) {
   // Nunjucks macros cannot see data files, so the manifest is a global.
   eleventyConfig.addNunjucksGlobal("imageManifest", imageManifest);
+
+  // Prefix every internal URL and asset path with the site base path.
+  // Usage: href="{{ url('/about/') }}"
+  eleventyConfig.addNunjucksGlobal("url", (target) => {
+    const value = String(target || "");
+    if (!value.startsWith("/")) return value;
+    return basePath + value.replace(/^\/+/, "");
+  });
+  eleventyConfig.addNunjucksGlobal("basePath", basePath);
 
   // Copy static assets. Source photographs in src/assets/images/original are
   // deliberately not copied: only the optimized variants reach the site.

@@ -5,6 +5,14 @@ import fs from "node:fs";
 import path from "node:path";
 
 const siteDir = path.resolve(import.meta.dirname, "..", "_site");
+// Same base path rule as .eleventy.js: set BASE_PATH when the site lives in a sub-path.
+function normalizeBase(value) {
+  let base = String(value || "/").trim();
+  if (!base.startsWith("/")) base = "/" + base;
+  if (!base.endsWith("/")) base += "/";
+  return base.replace(/\/{2,}/g, "/");
+}
+const basePath = normalizeBase(process.env.BASE_PATH);
 const problems = [];
 const stats = { pages: 0, links: 0, images: 0, altMissing: 0, titles: 0, h1: 0 };
 
@@ -28,8 +36,19 @@ const htmlFiles = files.filter((f) => f.endsWith(".html"));
 function resolveLocal(url, fromFile) {
   const clean = url.split("#")[0].split("?")[0];
   if (!clean) return null; // pure hash link on the same page
-  if (clean.startsWith("/")) return path.join(siteDir, clean);
+  if (clean.startsWith("/")) {
+    const withoutBase =
+      basePath !== "/" && clean.startsWith(basePath)
+        ? "/" + clean.slice(basePath.length)
+        : clean;
+    return path.join(siteDir, withoutBase);
+  }
   return path.resolve(path.dirname(fromFile), clean);
+}
+
+// In sub-path builds, every root-relative URL must start with the base path.
+function hasBase(url) {
+  return basePath === "/" || !url.startsWith("/") || url.startsWith(basePath);
 }
 
 function existsFor(target) {
@@ -65,6 +84,7 @@ for (const file of htmlFiles) {
       continue;
     }
     stats.links += 1;
+    if (!hasBase(url)) problems.push(`${rel}: link is missing the base path ${url}`);
     const target = resolveLocal(url, file);
     if (target && !existsFor(target)) problems.push(`${rel}: broken link ${url}`);
   }
@@ -74,6 +94,7 @@ for (const file of htmlFiles) {
     for (const part of match[1].split(",")) {
       const url = part.trim().split(" ")[0];
       if (!url || /^(https?:|data:)/.test(url)) continue;
+      if (!hasBase(url)) problems.push(`${rel}: srcset entry is missing the base path ${url}`);
       const target = resolveLocal(url, file);
       if (target && !existsFor(target)) problems.push(`${rel}: broken srcset entry ${url}`);
     }

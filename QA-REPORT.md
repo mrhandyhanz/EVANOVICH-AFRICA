@@ -33,7 +33,7 @@ Scope: fix inactive buttons and other defects found on the published GitHub Page
 - Sub-path build (`BASE_PATH=/EVANOVICH-AFRICA/ npm run build` and `BASE_PATH=/EVANOVICH-AFRICA/ npm run qa`): pass.
 - Browser checks (`qa-browser.mjs`) on the built site served at a local `/EVANOVICH-AFRICA/` path: all 11 pages load, all images load, no console errors, no horizontal overflow; mobile menu, counters, slider, gallery filters, lightbox, contact form, donation builder and program CTA pass.
 - Extra browser checks: custom amount → preset switch, zero custom amount rejection, disabled Card option, and `?program=education` preselection pass.
-- Not checked: the live GitHub Pages URL in a browser after deployment. The workflow and Pages source change still need to finish before the live site updates.
+- Live site: the workflow deployed the site and the Pages source is now **GitHub Actions**. Browser checks against `https://mrhandyhanz.github.io/EVANOVICH-AFRICA/` pass for all 11 pages and all interactions. Additional live checks pass for `?program=nutrition` preselection, custom-to-preset amount switching and the disabled Card option.
 
 ## 1. Result
 
